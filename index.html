@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu tires ou tu coinches?</title>
+<style>
+  /* couleurs affiche de bibi */
+  :root {
+    --jaune-stabylo: #ffd91a;
+    --rouge-cartoon: #e8301c;
+    --noir: #000;
+    --bleu-fond: #17297a;
+    --papier: #fff6c4;
+    --police-marvel: "Anton", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    --police-comic: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1.25rem 4rem;
+    background-color: var(--bleu-fond);
+    /* petits points background */
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.27) 22%, transparent 24%);
+    background-size: 16px 16px;
+    font-family: var(--police-comic);
+    color: var(--noir);
+  }
+
+  .entierete {
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+
+  .titre {
+    margin: 0 0 0;
+    text-align: center;
+    font-family: var(--police-marvel);
+    font-weight: 300;
+    line-height: .95;
+    font-size: clamp(2.4rem, 7vw, 6rem);
+    color: var(--jaune-stabylo);
+    -webkit-text-stroke: 6px var(--noir);
+    paint-order: stroke fill;
+    transform: rotate(-3deg) skewX(-6deg);
+    text-shadow:
+      -1px 1px 0 var(--rouge-cartoon),
+      -2px 2px 0 var(--rouge-cartoon),
+      -3px 3px 0 var(--rouge-cartoon),
+      -4px 4px 0 var(--rouge-cartoon),
+      -5px 5px 0 var(--rouge-cartoon),
+      -6px 6px 0 var(--rouge-cartoon),
+      -7px 7px 0 var(--rouge-cartoon),
+      -8px 8px 0 var(--rouge-cartoon),
+      -9px 9px 0 var(--rouge-cartoon),
+      -10px 10px 0 var(--rouge-cartoon),
+      -11px 11px 0 var(--rouge-cartoon),
+      -12px 12px 0 var(--rouge-cartoon);
+    /* le contour noir autour du tout*/
+    filter:
+      drop-shadow(3px 0 0 var(--noir))
+      drop-shadow(-3px 0 0 var(--noir))
+      drop-shadow(0 3px 0 var(--noir))
+      drop-shadow(0 -3px 0 var(--noir));
+  }
+  .titre span { display: block; }
+
+  .classedestitres {
+    /* position: relative; */
+    padding-top: 3rem;
+  }
+
+  .bulle-venere {
+    --etoile: polygon(
+      100% 50%, 89.5% 56.3%, 97.6% 65.5%, 85.6% 68.2%, 90.5% 79.4%, 78.3% 78.3%,
+      79.4% 90.5%, 68.2% 85.6%, 65.5% 97.6%, 56.3% 89.5%, 50% 100%, 43.7% 89.5%,
+      34.5% 97.6%, 31.8% 85.6%, 20.6% 90.5%, 21.7% 78.3%, 9.5% 79.4%, 14.4% 68.2%,
+      2.4% 65.5%, 10.5% 56.3%, 0% 50%, 10.5% 43.7%, 2.4% 34.5%, 14.4% 31.8%,
+      9.5% 20.6%, 21.7% 21.7%, 20.6% 9.5%, 31.8% 14.4%, 34.5% 2.4%, 43.7% 10.5%,
+      50% 0%, 56.3% 10.5%, 65.5% 2.4%, 68.2% 14.4%, 79.4% 9.5%, 78.3% 21.7%,
+      90.5% 20.6%, 85.6% 31.8%, 97.6% 34.5%, 89.5% 43.7%
+    );
+    position: absolute;
+    top: 0;
+    z-index: 2;                      /* au dssus du titre */
+    isolation: isolate;
+    width: fit-content;
+    padding: 1.3em 2.8em;      
+    font-size: clamp(.7rem, 2.4vw, 1.5rem);
+  }
+  .bulle-venere-gauche { left: 0;  transform: rotate(5deg); }
+  .bulle-venere-droite { right: 0; transform: rotate(-11deg); }
+
+  /* couche noire (le contour) bulle-venere */
+  .bulle-venere::before,
+  .bulle-venere::after {
+    content: "";
+    position: absolute;
+    clip-path: var(--etoile);
+  }
+  .bulle-venere::before { inset: -3px; background: var(--noir);          z-index: -2; }
+  .bulle-venere::after  { inset: 0;     background: var(--jaune-stabylo); z-index: -1; }
+
+  .titre-bulle-venere {
+    margin: 0;
+    text-align: center;
+    font-family: var(--police-marvel);
+    text-transform: uppercase;
+    line-height: 1.05;
+    white-space: nowrap;
+    color: var(--rouge-cartoon);
+    -webkit-text-stroke: 2px var(--noir);
+    paint-order: stroke fill;
+    text-shadow: 2px 2px 0 var(--noir);
+  }
+  .titre-bulle-venere span { display: block; }
+
+    .sous-titre {
+    background: var(--papier);
+    border: 2px solid var(--noir);
+    box-shadow: 8px 8px 0 var(--noir);
+    padding: 1.25rem 1.5rem 1.75rem;
+    min-height: 14rem;
+    }
+
+  .informations {
+    margin-top: 9rem;
+    margin-left: 7vw; 
+    margin-right: 7vw; 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11vw;
+  }
+
+  .boite-gauche, .boite-droite {
+    background: var(--papier);
+    border: 2px solid var(--noir);
+    box-shadow: 8px 8px 0 var(--noir);
+    padding: 1.25rem 1.5rem 1.75rem;
+    min-height: 13rem;
+  }
+  .boite-gauche { transform: rotate(-2deg); }
+  .boite-droite { transform: rotate(2deg); }
+
+  .BoiteTitre {
+    margin: 0 0 .75rem;
+    font-family: var(--police-marvel);
+    font-weight: 400;
+    font-size: 2.4rem;
+    color: var(--rouge-cartoon);
+    -webkit-text-stroke: 1px var(--noir);
+  }
+
+  .pipi {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .informations { grid-template-columns: 1fr; gap: 2rem; margin-top: 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="entierete">
+
+  <header class="classedestitres">
+
+    <div class="bulle-venere bulle-venere-gauche">
+      <p class="titre-bulle-venere">
+        <span>Tournoi international</span>
+        <span>de coinche de Douarnenez</span>
+      </p>
+    </div>
+
+    <div class="bulle-venere bulle-venere-droite">
+      <p class="titre-bulle-venere">
+        <span>Le Pavé</span>
+        <span>mercredi 16 décembre · 19h</span>
+      </p>
+    </div>
+
+    <h1 class="titre">
+      <span>TU TIRES</span>
+      <span>OU TU COINCHES?</span>
+    </h1>
+
+  </header>
+
+  <div class="informations">
+
+    <section class="boite-gauche">
+      <h2 class="BoiteTitre">PRÉAMBULE</h2>
+      <p class="pipi">Salut les coincheureuses ou futur.e.s coincheureuses.</br></br>
+        Tu tires ou tu coinches? c'est un tournoi de coinche ouvert à toustes, Débutant.e ou pro qui sla pete: tu as ta place, seul.e ou en équipe.</br>
+        </br>Tu sais pas coincher ? Une initiation est prévue à 18h15, malgré nos faibles
+        capacités pédagogiques. Seul.e ou à deux, tu apprends, tu trouves (ou amènes) ton/ta coéquipier.ère, et tu joues le tournoi.</br>
+        </br>Trophées et (bibe)lots à 'gagner', cela va de soi.
+      <h2 class="BoiteTitre">INFOS</h2>
+      <p class="pipi">Mercredi 16 décembre au Pavé à Douarnenez. Horaires approximatives (vous pouvez partir qd vs voulez) : </br>
+</p>
+ - 18h15 initiation à la coinche</br>
+ - 19h00 ronde 1 </br>
+ - 20h00 ronde 2 </br>
+ - 21h00 ronde 3 </br>
+ - 22h00 ronde 4 </br>
+ - 23h00 demies finales </br>
+ - 00h00 finale</br>
+ - 16 équipes max</br>
+ - pré inscription sms 0611915669 ou au Pavé le jour J.
+    </section>
+
+    <section class="boite-droite">
+      <h2 class="BoiteTitre">Règles en toute simplicité</h2>
+      <p class="pipi"> - On joue en équipes de deux, donc chaque équipe est composée de deux personnes. </br>
+            - 16 équipes maximum : à la 17e, il n'y aura plus de place elles seront toutes prises.</br>
+            - 4 rondes, donc on jouera quatre fois, une fois par ronde.</br>
+             - Premier à 810 points : celle qui atteint 810 gagne.</br>
+             - Les 4 équipes qui ont le plus de points jouent les demis : celles qui en ont moins ne les jouent pas.</br>
+             - Début à 19h : arrivez à 19h pile ou avant, sinon vous arrivez après.</br>
+             - Il y aura un bar, et on pourra aussi y boire.</br>
+              - Pré-inscriptions sms 0611915669 ou bar le jour J. On ne mettra la pression à personne, mais celleux qui ne s'inscrivent pas ne seront pas inscrits.</p>
+ -Pas de misère, pas d’annonce (carré, suite, etc)</br>
+-Possibilité d’appeler à Tout-Atout et Sans-Atout</br>
+-La belote et rebelote compte pour remplir le contrat en attaque (elle vaut 10 à 90) et elle ne donne aucun point en défense.</br>
+-Obligation de couper sur son partenaire si ce dernier est maître en ayant utilisé un atout. Pas besoin de couper si celui ci est maître à la couleur demandé.</br>
+-On score seulement les annonces, que le contrat soit passé ou chuté.</br>
+-Le capot vaut 250 en attaque, et si ce dernier est chuté, il rapporte alors 160 à la défense.</br>
+-Coincher ! double les points du contrat </br>
+-tandis que Surcoincher ! triple les points</br>
+    </section>
+
+  </div>
+
+</div>
+
+</body>
+</html>
